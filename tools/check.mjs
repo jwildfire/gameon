@@ -39,6 +39,15 @@ for (const g of games) {
   check(existsSync(path.join(ROOT, g.cover)), `${g.slug} cover exists`, g.cover);
   check(/^https:\/\/jwildfire\.github\.io\/[a-z0-9-]+\/([a-z0-9-]+\/)?$/.test(g.url), `${g.slug} address`, g.url);
 }
+// Width and height of a jpg, from its frame header.
+function jpgSize(b) {
+  for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) if ([0xc0, 0xc1, 0xc2].includes(b[i + 1])) return `${b.readUInt16BE(i + 7)}x${b.readUInt16BE(i + 5)}`;
+  return 'unknown';
+}
+games.forEach((g, i) => {
+  const size = jpgSize(readFileSync(path.join(ROOT, g.cover)));
+  check(size === (i === 0 || i === 7 ? '1170x780' : '800x450'), `${g.slug} cover size`, size);
+});
 const covers = readdirSync(path.join(ROOT, 'covers')).filter(f => !f.startsWith('.'));
 for (const f of covers) check(games.some(g => g.cover === `covers/${f}`), `covers/${f} is used`);
 for (const f of forwards) {
@@ -137,6 +146,56 @@ async function run(engine) {
       }
     }
 
+    // The switch sits in the header and covers no words, in normal and in weird
+    const overlaps = () => {
+      const words = e => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()]; };
+      const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      const sw = document.querySelector('weirdmode-switch'), look = sw.getBoundingClientRect(), gh = document.querySelector('.gh').getBoundingClientRect();
+      const out = [];
+      if (!sw.closest('.top') || document.querySelectorAll('weirdmode-switch').length !== 1) out.push('the switch is not in the header');
+      if (gh.right < look.right - 1 || hit(look, gh)) out.push('the GitHub icon is not the far right one');
+      if (look.left < 0 || gh.right > innerWidth) out.push('the header runs off the side');
+      for (const e of document.querySelectorAll('.logo, .tag, .pick, .words h2, .words p')) if (words(e).some(r => hit(r, look) || hit(r, gh))) out.push(`over "${e.textContent}"`);
+      for (const t of document.querySelectorAll('.tile')) {
+        const play = t.querySelector('.play').getBoundingClientRect(), title = t.querySelector('h2');
+        if (words(title).some(r => hit(r, play) || r.right > t.getBoundingClientRect().right)) out.push(`play button over "${title.textContent}"`);
+        title.scrollIntoView({ block: 'center' });
+        const b = words(title)[0], top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        if (!t.contains(top)) out.push(`something is over "${title.textContent}"`);
+      }
+      return out;
+    };
+    // Rows with no gap: the tiles and the space between them add up to the whole shelf.
+    const holes = () => {
+      const s = getComputedStyle(document.querySelector('.shelf')), gap = parseFloat(s.columnGap);
+      const all = [...document.querySelectorAll('.shelf li')].map(e => e.getBoundingClientRect());
+      const [l, r, t, b] = [Math.min(...all.map(x => x.left)), Math.max(...all.map(x => x.right)), Math.min(...all.map(x => x.top)), Math.max(...all.map(x => x.bottom))];
+      return Math.abs(1 - all.reduce((sum, x) => sum + (x.width + gap) * (x.height + gap), 0) / ((r - l + gap) * (b - t + gap)));
+    };
+    const extra = n => Array.from({ length: n }, (_, i) => ({ ...games[1], slug: `extra-${i}`, title: i ? 'Extra' : 'Supercalifragilisticexpialidocious' }));
+    for (const [width, height] of [[320, 568], [390, 844], [844, 390], [820, 1180], [1100, 800], [1280, 800], [1600, 1000]]) {
+      const page = await open({ viewport: { width, height } }, BASE);
+      await page.route('**/games.local.json', r => r.fulfill({ json: extra(1) }));
+      for (const mode of ['normal', 'weird']) {
+        await page.goto(BASE);
+        await page.waitForSelector('.tile');
+        await page.evaluate(m => weirdmode.set(m), mode);
+        await page.waitForTimeout(400);
+        const bad = await page.evaluate(overlaps);
+        check(!bad.length, say(`${width}x${height} ${mode}: no words are covered`), bad.join(', '));
+        check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), say(`${width}x${height} ${mode}: nothing runs off the side`));
+      }
+      for (let n = 0; n < 6; n++) {
+        await page.unroute('**/games.local.json');
+        await page.route('**/games.local.json', r => r.fulfill({ json: extra(n) }));
+        await page.goto(BASE);
+        await page.waitForSelector('.tile');
+        const gap = await page.evaluate(holes);
+        check(gap < 0.002, say(`${width}x${height}: ${games.length + n} games fill every row`), gap.toFixed(3));
+      }
+      await page.context().close();
+    }
+
     // Weird on, off, remembered; Dark remembered
     let page = await open({ viewport: { width: 1280, height: 800 } }, BASE);
     await page.goto(BASE);
@@ -177,6 +236,21 @@ async function run(engine) {
     }
     await page.keyboard.press('Enter');
     check(await page.evaluate(() => window.opened) === slug(0), say('Enter opens the game'));
+
+    // The arrows still work after a click on the switch, but not while its settings panel is open.
+    for (const name of ['Dark mode', 'Light mode', 'Weird mode']) {
+      await page.getByRole('button', { name, exact: true }).click();
+      await page.keyboard.press('ArrowDown');
+      check(await on() === slug(0), say(`arrows reach the tiles after a click on ${name}`), await on());
+    }
+    await page.getByRole('button', { name: 'Weird mode settings', exact: true }).click();
+    check(await page.evaluate(() => weirdmode.controls.level) === 'sidebar', say('the settings panel opens'));
+    await page.keyboard.press('ArrowDown');
+    check(!(await on()), say('arrows leave the tiles alone while the settings panel is open'), await on());
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('ArrowDown');
+    check(await on() === slug(0), say('arrows reach the tiles again once the panel is closed'), await on());
+    await page.evaluate(() => weirdmode.set('normal'));
 
     await page.evaluate(() => { document.activeElement.blur(); window.opened = null; sessionStorage.clear(); padOn = true; dispatchEvent(new Event('gamepadconnected')); });
     const wait = ms => page.waitForTimeout(ms);
