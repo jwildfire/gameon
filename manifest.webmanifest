@@ -1,7 +1,7 @@
 {
   "name": "GameOn",
   "short_name": "GameOn",
-  "description": "An arcade of party games anyone can make. Dream up a game, an AI builds it, play it with your friends.",
+  "description": "A family arcade. Tap a game and play it right in your browser.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

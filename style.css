@@ -1,0 +1,241 @@
+/* GameOn: a sunny, dotted wall of chunky, outlined cartridges. Dark is the same arcade at night. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("assets/fonts/lilita-one.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --wall: #ffd23f;
+  --dot: #efbf2c;
+  --ink: #1d1a2f;
+  --line: #1d1a2f;
+  --card: #fffdf6;
+  --muted: #5b5670;
+  --logo: #fffdf6;
+  --pop: #ff6b4a;
+  --focus: #0b4fd6;
+  --display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --body: ui-rounded, "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --gap: 14px;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --wall: #16132b;
+  --dot: #252045;
+  --ink: #fff6dc;
+  --line: #07060f;
+  --card: #2b2550;
+  --muted: #c9c1e6;
+  --logo: #ffd23f;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--wall) radial-gradient(circle, var(--dot) 5px, transparent 5.6px) center top / 44px 44px;
+  color: var(--ink);
+  font: 600 16px/1.4 var(--body);
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+
+/* ---------- Header ---------- */
+.top, .shelf, .foot {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 24px;
+  padding-top: max(18px, env(safe-area-inset-top, 0px));
+  padding-bottom: 18px;
+}
+.logo {
+  margin: 0;
+  justify-self: start;
+  font: 400 clamp(48px, 16.4vw, 64px)/1 var(--display);
+  white-space: nowrap;
+  color: var(--logo);
+  -webkit-text-stroke: 7px var(--line);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--line);
+  transform: rotate(-3deg);
+}
+.logo span { color: var(--pop); }
+.tag { grid-row: 2; grid-column: 1 / -1; justify-self: start; margin: 0; font: 400 20px/1.2 var(--display); }
+.gh {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 3px 3px 0 var(--line);
+  transition: transform .12s, box-shadow .12s;
+}
+.gh svg { width: 26px; height: 26px; fill: currentColor; }
+
+/* ---------- Tiles ---------- */
+.shelf {
+  list-style: none;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: 4px;
+  padding-bottom: 12px;
+}
+.tile {
+  --shadow: var(--line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  text-decoration: none;
+  scroll-margin: 24px;
+  transition: transform .12s, box-shadow .12s;
+}
+html[data-theme="dark"] .tile { --shadow: var(--tint); }
+.cover {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  border-bottom: 3px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  background: var(--tint);
+}
+.cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.play {
+  position: absolute;
+  right: 8px;
+  bottom: -20px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: var(--tint);
+  transition: transform .15s;
+}
+.play svg { width: 16px; height: 16px; margin-left: 2px; fill: #fffdf6; stroke: #1d1a2f; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.star { position: absolute; top: -13px; left: -11px; width: 58px; height: 58px; transform: rotate(-12deg); }
+.star svg { width: 100%; height: 100%; fill: #ffc233; stroke: #1d1a2f; stroke-width: 1.8; stroke-linejoin: round; }
+.words { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 11px 11px 11px; }
+.words h2 { margin: 0; padding-right: 36px; font: 400 18px/1.08 var(--display); }
+.words p { margin: 0; }
+.blurb { display: none; font-size: 15px; line-height: 1.35; color: var(--muted); }
+.credit { margin-top: auto !important; padding-top: 2px; font-size: 13px; line-height: 1.25; font-weight: 700; }
+.family { align-self: flex-start; padding: 2px 9px; border: 2px solid #1d1a2f; border-radius: 99px; background: #ffd23f; color: #1d1a2f; font-size: 12px; font-weight: 800; }
+
+/* The first tile is the big one. */
+.shelf li:first-child { grid-column: span 2; }
+.shelf li:first-child h2 { font-size: 28px; padding-right: 60px; }
+.shelf li:first-child .blurb { display: block; }
+.shelf li:first-child .play { width: 58px; height: 58px; right: 14px; bottom: -28px; }
+.shelf li:first-child .play svg { width: 24px; height: 24px; margin-left: 4px; }
+
+/* Phones: an odd one out at the end gets the whole row. */
+@media (max-width: 699px) {
+  .shelf li:last-child:nth-child(even) { grid-column: span 2; }
+}
+/* Tablets: three across. Every column is two half columns, so a short last row can sit in the middle. */
+@media (min-width: 700px) {
+  :root { --gap: 22px; }
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; padding: 26px max(28px, env(safe-area-inset-right, 0px)) 24px max(28px, env(safe-area-inset-left, 0px)); }
+  .shelf, .foot { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+  .logo { font-size: 88px; -webkit-text-stroke-width: 9px; text-shadow: 6px 6px 0 var(--line); }
+  .tag { grid-row: 1; grid-column: 2; font-size: 24px; }
+  .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .shelf li { grid-column: span 2; }
+  .shelf li:first-child { grid-column: span 4; grid-row: span 2; }
+  .shelf li:first-child .cover { flex: 1 1 auto; aspect-ratio: auto; }
+  .shelf li:first-child .words { flex: none; padding: 16px 20px 18px; }
+  .shelf li:first-child h2 { font-size: 40px; padding-right: 84px; }
+  .shelf li:first-child .blurb { font-size: 18px; }
+  .shelf li:first-child .credit { font-size: 15px; }
+  .shelf li:first-child .play { width: 84px; height: 84px; right: 20px; bottom: -42px; border-width: 4px; }
+  .shelf li:first-child .play svg { width: 36px; height: 36px; margin-left: 6px; }
+  .tile { box-shadow: 6px 6px 0 var(--shadow); }
+  .play { width: 48px; height: 48px; right: 12px; bottom: -25px; }
+  .play svg { width: 20px; height: 20px; margin-left: 3px; }
+  .words { padding: 14px 14px 13px; }
+  .words h2 { font-size: 22px; padding-right: 50px; }
+  .blurb { display: block; }
+  .star { width: 84px; height: 84px; top: -20px; left: -18px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .shelf li:last-child:nth-child(3n+1) { grid-column: 3 / span 2; }
+  .shelf li:nth-last-child(2):nth-child(3n+1) { grid-column: 2 / span 2; }
+}
+/* Laptops and TVs: four across. */
+@media (min-width: 1100px) {
+  .shelf { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .shelf li:last-child:nth-child(4n+2) { grid-column: 4 / span 2; }
+  .shelf li:nth-last-child(2):nth-child(4n+2) { grid-column: 3 / span 2; }
+  .shelf li:nth-last-child(3):nth-child(4n+2) { grid-column: 2 / span 2; }
+}
+
+/* ---------- Pointing, pressing, focus ---------- */
+@media (hover: hover) {
+  .tile:hover, .gh:hover { transform: translate(-2px, -3px); }
+  .tile:hover { box-shadow: 9px 10px 0 var(--shadow); }
+  .tile:hover .play { transform: scale(1.12) rotate(-6deg); }
+}
+.tile:active, .gh:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--shadow, var(--line)); }
+a:focus { outline: none; }
+a:focus-visible, .tile.picked { outline: 5px solid var(--focus); outline-offset: 4px; }
+.tile.picked, .tile:focus-visible { transform: translate(-2px, -3px) scale(1.02); z-index: 2; }
+
+/* ---------- Footer, messages, controller hints ---------- */
+.msg { margin: 40px auto; padding: 0 16px; max-width: 36em; text-align: center; font: 400 22px/1.3 var(--display); }
+.foot { padding-top: 10px; padding-bottom: max(84px, env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 15px; }
+.foot p { display: inline-block; margin: 0; }
+.hints {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  padding: 8px 16px;
+  border: 3px solid #fffdf6;
+  border-radius: 99px;
+  background: #1d1a2f;
+  color: #fffdf6;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hints b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; color: #1d1a2f; }
+.hints .a { background: #3ccf4e; }
+.hints .y { background: #ffc233; }
+
+/* ---------- Weird: words that sit on the wall get a card ---------- */
+html[data-weirdmode="weird"] .tag, html[data-weirdmode="weird"] .foot p {
+  padding: 8px 14px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .gh, .play { transition: none; }
+  .tile:hover, .tile:active, .tile.picked, .tile:focus-visible, .gh:hover, .gh:active, .tile:hover .play { transform: none; }
+}
