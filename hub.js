@@ -148,11 +148,14 @@
     else if (dy < 0) scrollTo(0, 0);
   }
 
+  function settingsOpen() {
+    var c = window.weirdmode && window.weirdmode.controls;
+    return !!c && c.level !== 'switch';
+  }
   document.addEventListener('keydown', function (e) {
     var way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-    var f = document.activeElement;
     if (!way || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (f && f !== document.body && !f.classList.contains('tile')) return; // the weirdmode controls have their own keys
+    if (settingsOpen() && !current()) return; // weirdmode's settings panel has its own keys
     e.preventDefault();
     move(way[0], way[1]);
   });
