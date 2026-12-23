@@ -1,72 +1,50 @@
 # GameOn
 
-An arcade of party games anyone can make.
+A family arcade. Tap a tile, play a game. It runs in the browser on a phone, a tablet or a laptop: nothing to install, no accounts, no ads.
 
-## [Play the GameOn arcade](https://jwildfire.github.io/gameon/)
+## [Play at jwildfire.github.io/gameon](https://jwildfire.github.io/gameon/)
 
-Describe a game out loud, an AI builds it in about an hour, and you play it with whoever's
-on the couch. It runs in the browser on a phone, a tablet or a laptop. Nothing to install,
-no accounts, no ads. Kids make games here. So do their parents, after bedtime.
+[![The GameOn arcade](share.png)](https://jwildfire.github.io/gameon/)
 
-## What's in the arcade
+- An Xbox controller works on the front page: stick or d-pad to move, A to play, Y for weird mode. So do the arrow keys and Enter.
+- The three hexes in the corner are light, dark and weird. Weird comes from [weirdmode](https://jwildfire.github.io/weirdmode/).
+- On a phone or tablet, use Add to Home Screen to keep the arcade handy.
 
-- **[Super Sauce Boy](https://jwildfire.github.io/gameon/#super-sauce-boy)**, made by
-  NotClay. Wall-jump through twelve kitchen levels as a tiny drop of hot sauce.
-- **[Fancy Food Fight](https://jwildfire.github.io/gameon/#fancy-food-fight)**, made by
-  Jeremy. Splat a posh dinner party with pies and spaghetti. Messiest wins.
-- **[MazeAThon](https://jwildfire.github.io/gameon/#mazeathon)**, made by Ryan and the
-  kids. Find twelve shape keys across three mazes and escape some very cute monsters.
-- **[Trampoline Battle](https://jwildfire.github.io/gameon/#trampoline-battle)**, made by
-  Jeremy and the kids. Drop fighters onto a trampoline and bounce the other team off, one
-  or two players. Cow drops and chicken attacks included.
-- **[Princess Lady Drive](https://jwildfire.github.io/gameon/#princess-lady-drive)**, made
-  by Jeremy and the kids. Drive Queen Rosie around a town where everything is free, now
-  with more rooms in the castle.
-- **[Stretcher Bearer](https://jwildfire.github.io/gameon/#stretcher-bearer)**, made by
-  Jeremy and the kids. Carry the wounded in from the trenches as a WWI medic.
-- **[Angry Dudes](https://jwildfire.github.io/gameon/#angry-dudes)**, made by Jeremy and the
-  kids. Sling troops, fire cannons and call in air strikes across 37 real battles.
-- **[Magic Friends, Up We Go!](https://jwildfire.github.io/gameon/#magic-friends)**, made by
-  Jeremy and the kids. A mermaid, a fairy and a unicorn climb 60 levels to bring back the
-  sunrise.
-- **[Timed Out](https://jwildfire.github.io/gameon/#timedout)**, made by Jeremy. Put real
-  events from Wikipedia in order. Three wrong guesses and you're timed out.
+## The games
 
-## Make one
+Each game has its own repo and its own address.
 
-1. **Say what you want to play.** Tap **Make a game** in the arcade, then talk or type: who's
-   in it, what you do, what makes it funny. Fix the typos and hit **Send to the Matrix**.
-2. **Someone signs it off.** Sending opens GitHub with the idea filled in, and someone with
-   access presses Submit. That's the one human step.
-3. **An AI builds it.** An agent scores the idea, builds it, and a second agent checks it
-   plays and stays safe. Follow along on the New Game page: "Got it!", "Being built",
-   "Game on!".
-4. **Game night.** It lands on the test arcade first, then the real one once someone
-   approves the release.
+| Game | What you do | Made by | Code |
+|---|---|---|---|
+| [Trampoline Battle](https://jwildfire.github.io/trampoline-battle/) | Drop fighters onto a trampoline and bounce the other team off. Cow drops and chicken attacks included. | Jeremy and the kids | [repo](https://github.com/jwildfire/trampoline-battle) |
+| [Delve Squad](https://jwildfire.github.io/delve-squad/) | Torch-lit halls, glowing loot cards, and the Rat King waiting for your heroes. | Jeremy | [repo](https://github.com/jwildfire/delve-squad) |
+| [Claw of Cool](https://jwildfire.github.io/claw-of-cool/) | Steer a hand-drawn claw machine and grab the coolest prizes for big points! | Jeremy | [repo](https://github.com/jwildfire/claw-of-cool) |
+| [Fidget Factory](https://jwildfire.github.io/fidget-factory/) | Dream up wild fidget toys in a goofy toy workshop, then spin, pop, squish and click them! | Kiki | [repo](https://github.com/jwildfire/fidget-factory) |
+| [Ant Farm Wars](https://jwildfire.github.io/ant-farm-wars/) | Grow your ant colony, choose its powers, and take on three rival farms. | Jeremy | [repo](https://github.com/jwildfire/ant-farm-wars) |
+| [Devil's Burger Station](https://jwildfire.github.io/devils-burger-station/) | Cook burgers for grumpy cartoon devils, and never forget the hot sauce! | NotClay | [repo](https://github.com/jwildfire/devils-burger-station) |
+| [Oops! We're Late!](https://jwildfire.github.io/oops-were-late/) | Sneak your kid into the story circle without the teacher or the other kids noticing! | NotClay | [repo](https://github.com/jwildfire/oops-were-late) |
+| [Pet Wash Payback](https://jwildfire.github.io/pet-wash-payback/) | More silly animals, and now they all chase you with squirt guns, sprinklers and more! | Jeremy | [repo](https://github.com/jwildfire/pet-wash-payback) |
+| [Pet Wash Payback: Kiki's version](https://jwildfire.github.io/pet-wash-payback/kiki/) | Meet Leo the Lion, then escape the soggy payback in a brand-new place! | Kiki | [repo](https://github.com/jwildfire/pet-wash-payback) |
+| [Big Weird Dig](https://jwildfire.github.io/big-weird-dig/) | Drive a bulldozer underground and dig up the weirdest stuff ever buried. | Jeremy | [repo](https://github.com/jwildfire/big-weird-dig) |
+| [Super Sauce Boy](https://jwildfire.github.io/super-sauce-boy/) | Leap, wall-jump and splat through spicy kitchen levels as a tiny drop of hot sauce. | NotClay | [repo](https://github.com/jwildfire/super-sauce-boy) |
+| [Fancy Food Fight](https://jwildfire.github.io/fancy-food-fight/) | Splat the fanciest party in town with pies and spaghetti. Messiest wins! | Jeremy | [repo](https://github.com/jwildfire/fancy-food-fight) |
+| [MazeAThon](https://jwildfire.github.io/mazeathon/) | A pocketful of shapes. Three curious mazes. Some very cute monsters. | Ryan and the kids | [repo](https://github.com/jwildfire/mazeathon) |
+| [Princess Lady Drive](https://jwildfire.github.io/princess-lady-drive/) | Drive Queen Rosie around a town where everything is free. | Jeremy and the kids | [repo](https://github.com/jwildfire/princess-lady-drive) |
+| [Stretcher Bearer](https://jwildfire.github.io/stretcher-bearer/) | Carry the wounded in from the trenches as a WWI medic, from 1914 to 1918. | Jeremy and the kids | [repo](https://github.com/jwildfire/stretcher-bearer) |
+| [Angry Dudes](https://jwildfire.github.io/angry-dudes/) | Sling troops, fire cannons and call in air strikes across 37 real battles from history. | Jeremy and the kids | [repo](https://github.com/jwildfire/angry-dudes) |
+| [Magic Friends, Up We Go!](https://jwildfire.github.io/magic-friends/) | A mermaid, a fairy and a unicorn climb 60 levels to bring back the sunrise. | Jeremy and the kids | [repo](https://github.com/jwildfire/magic-friends) |
+| [Timed Out](https://jwildfire.github.io/timedout/) | Put real events from Wikipedia in order. Three wrong guesses and you're timed out. | Jeremy | [repo](https://github.com/jwildfire/timedout) |
 
-Like a game but want it different? Tap **Update** while you're playing it. If it's your
-game, the change becomes your next version. If it's someone else's, it becomes your own
-version alongside theirs, and players pick which one to play.
+## Add a game
 
-## Who's behind it
+1. Put the game at its own address, such as its own repo with GitHub Pages.
+2. Add a cover to `covers/`: a jpg, 800x450.
+3. Add one entry to `games.json`: `slug`, `title`, `blurb`, `credit`, `color`, `cover`, `url`, `repo`.
 
-Jeremy ([@jwildfire](https://github.com/jwildfire)) and Ryan
-([@killjoy00](https://github.com/killjoy00)), their kids and friends, who come up with the
-games, and a few AI agents, who do the building. Next up: controller support and couch
-co-op games for two to four players.
+To see it on your own computer, run `python3 -m http.server` in this folder and open the address it prints. A `games.local.json` beside `games.json`, in the same shape, adds games only your copy shows. It is never committed.
 
-## For builders
+## Before 1.0
 
-The technical side lives in **[docs/](docs/README.md)**:
+GameOn used to hold the games themselves, plus a pipeline that turned ideas into games. That version is [release v0.7](https://github.com/jwildfire/gameon/releases/tag/v0.7). Old links to games still work.
 
-- [How the repo is laid out](docs/layout.md)
-- [Branches and deploys](docs/branches-and-deploys.md): `dev`, `main` and the automatic
-  GitHub Pages deploy
-- [Adding a game to the arcade](docs/adding-a-game.md): `games.json`, covers and URLs
-- [Game versions, updates and forks](docs/game-versions.md)
-- [Evidence](docs/evidence.md): what proof a task's pull request carries
-- [Designs and artifacts](docs/designs-and-artifacts.md): every design, playtest and report
-  we've kept
-
-Agents (and people) working here follow [AGENTS.md](AGENTS.md). Work is tracked in
-[GitHub issues](https://github.com/jwildfire/gameon/issues).
+The title font is Lilita One, under the [SIL Open Font License](assets/fonts/OFL.txt).
