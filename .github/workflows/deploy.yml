@@ -1,11 +1,9 @@
-# Builds one GitHub Pages site from two branches on every push to either:
-#   main -> https://jwildfire.github.io/gameon/
-#   dev  -> https://jwildfire.github.io/gameon/dev/
+# Puts main on GitHub Pages at https://jwildfire.github.io/gameon/ on every push to main.
 name: Deploy site
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,17 +26,12 @@ jobs:
         with:
           ref: main
           path: main
-      - uses: actions/checkout@v4
-        with:
-          ref: dev
-          path: dev
       - name: Assemble site
         run: |
-          mkdir -p _site/dev
-          rsync -a --exclude='.git' --exclude='.github' --exclude='.claude' main/ _site/
-          rsync -a --exclude='.git' --exclude='.github' --exclude='.claude' dev/ _site/dev/
+          mkdir -p _site
+          rsync -a --exclude='/.git' --exclude='/.github' --exclude='/.claude' --exclude='/tools' main/ _site/
           touch _site/.nojekyll
-          echo "main $(git -C main rev-parse --short HEAD), dev $(git -C dev rev-parse --short HEAD)"
+          echo "main $(git -C main rev-parse --short HEAD)"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
