@@ -7,7 +7,7 @@ A family arcade. Tap a tile, play a game. It runs in the browser on a phone, a t
 [![The GameOn arcade](share.png)](https://jwildfire.github.io/gameon/)
 
 - An Xbox controller works on the front page: stick or d-pad to move, A to play, Y for weird mode. So do the arrow keys and Enter.
-- The three hexes in the corner are light, dark and weird. Weird comes from [weirdmode](https://jwildfire.github.io/weirdmode/).
+- The three hexes at the top are light, dark and weird. Weird comes from [weirdmode](https://jwildfire.github.io/weirdmode/).
 - On a phone or tablet, use Add to Home Screen to keep the arcade handy.
 
 ## The games
@@ -38,13 +38,13 @@ Each game has its own repo and its own address.
 ## Add a game
 
 1. Put the game at its own address, such as its own repo with GitHub Pages.
-2. Add a cover to `covers/`: a jpg, 800x450.
-3. Add one entry to `games.json`: `slug`, `title`, `blurb`, `credit`, `color`, `cover`, `url`, `repo`.
+2. Add a cover to `covers/`: a jpg, 800x450. The big first tile uses 1170x780, and so does the eighth, which is big on wide screens. Show the game being played: one big moment, few words, no menu.
+3. Add one entry to `games.json`: `slug`, `title`, `blurb`, `credit`, `color`, `cover`, `url`, `repo`. The first entry is the big tile. `"star": true` adds the "Our pick" badge.
 
 To see it on your own computer, run `python3 -m http.server` in this folder and open the address it prints. A `games.local.json` beside `games.json`, in the same shape, adds games only your copy shows. It is never committed.
 
 ## Before 1.0
 
-GameOn used to hold the games themselves, plus a pipeline that turned ideas into games. That version is [release v0.7](https://github.com/jwildfire/gameon/releases/tag/v0.7). Old links to games still work.
+GameOn used to hold the games themselves, plus a pipeline that turned ideas into games. That version is release v0.7. Old links to games still work.
 
 The title font is Lilita One, under the [SIL Open Font License](assets/fonts/OFL.txt).
