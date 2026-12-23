@@ -49,7 +49,13 @@
     if (i > 7) img.loading = 'lazy';
     img.src = g.cover;
     cover.appendChild(img);
-    if (g.star) cover.appendChild(icon('star', 'M12 2l3 6.6 7 .8-5.2 4.9 1.4 7.1L12 17.9 5.8 21.4l1.4-7.1L2 9.4l7-.8z'));
+    if (g.star) {
+      var pick = icon('pick', 'M12 2l3 6.6 7 .8-5.2 4.9 1.4 7.1L12 17.9 5.8 21.4l1.4-7.1L2 9.4l7-.8z');
+      pick.removeAttribute('aria-hidden');
+      pick.firstChild.setAttribute('aria-hidden', 'true');
+      pick.appendChild(document.createTextNode('Our pick'));
+      cover.appendChild(pick);
+    }
     cover.appendChild(icon('play', 'M7 4l13 8-13 8z'));
     words.appendChild(el('h2', '', g.title));
     words.appendChild(el('p', 'blurb', g.blurb));
@@ -60,6 +66,17 @@
     a.addEventListener('click', function () { write('sessionStorage', LAST, g.slug); });
     li.appendChild(a);
     return li;
+  }
+
+  // The first tile fills four places, so the last row can come up short. Mark the tiles that grow to
+  // fill it, at three and at four across. style.css sizes them.
+  function fillRows() {
+    var li = shelf.children, n = li.length, last = li[n - 1];
+    if (n < 10) return;
+    if (n % 3) last.classList.add(n % 3 === 2 ? 'wide3' : 'row3');
+    if (n % 4 === 0) last.classList.add('wide4');
+    if (n % 4 === 3) { last.classList.add('wide4'); li[n - 2].classList.add('wide4'); }
+    if (n % 4 === 2) li[7].classList.add('big4'); // a second big one, on the other side from the first
   }
 
   function load(file) {
@@ -93,6 +110,7 @@
     var games = lists[0].slice(0, 1).concat(lists[1], lists[0].slice(1));
     if (deepLink(games)) return;
     games.forEach(function (g, i) { shelf.appendChild(tile(g, i)); });
+    fillRows();
     // Once the first screen is up, fetch the other covers too, so scrolling never shows a blank one.
     var rest = function () { shelf.querySelectorAll('img[loading]').forEach(function (img) { img.loading = 'eager'; }); };
     if (document.readyState === 'complete') setTimeout(rest, 300); else window.addEventListener('load', rest);
@@ -187,6 +205,7 @@
   function look(now) {
     var list = pads();
     hints.hidden = !list.length;
+    document.querySelector('.foot').classList.toggle('padded', !!list.length);
     if (!list.length) { running = false; held = {}; return; }
     requestAnimationFrame(look);
     if (document.hidden || !document.hasFocus()) { held = {}; return; }
