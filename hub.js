@@ -93,6 +93,9 @@
     var games = lists[0].slice(0, 1).concat(lists[1], lists[0].slice(1));
     if (deepLink(games)) return;
     games.forEach(function (g, i) { shelf.appendChild(tile(g, i)); });
+    // Once the first screen is up, fetch the other covers too, so scrolling never shows a blank one.
+    var rest = function () { shelf.querySelectorAll('img[loading]').forEach(function (img) { img.loading = 'eager'; }); };
+    if (document.readyState === 'complete') setTimeout(rest, 300); else window.addEventListener('load', rest);
     window.addEventListener('hashchange', function () { deepLink(games); });
   }).catch(function () {
     msg.textContent = 'The games did not load. Check the internet, then refresh the page.';
@@ -100,12 +103,12 @@
   });
 
   // ---------- Moving between tiles ----------
-  var picked = null; // the tile the controller is on
+  var picked = null; // the tile wearing the ring
 
   function tiles() { return Array.prototype.slice.call(shelf.querySelectorAll('.tile')); }
   function current() {
     var f = document.activeElement;
-    return f && f.classList && f.classList.contains('tile') ? f : picked;
+    return f && f.classList && f.classList.contains('tile') ? f : null;
   }
   function unpick() {
     if (picked) picked.classList.remove('picked');
